@@ -1,0 +1,49 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>VAPT Report — {{ scan.domain }}</title>
+<style>
+/* minimal styles for PDF */
+body { font-family: Arial, sans-serif; margin: 20px }
+h1 { font-size: 20px }
+.finding { border:1px solid #ddd; padding:8px; margin-bottom:8px }
+.meta { color:#666; font-size:11px }
+img { max-width:600px; margin-top:6px }
+</style>
+</head>
+<body>
+<h1>VAPT Report — {{ scan.domain }}</h1>
+<p>Generated: {{ generated_at }}</p>
+<h2>Executive Summary</h2>
+<p>Total findings: {{ scan.findings|length }}</p>
+<h2>Findings</h2>
+{% for f in scan.findings %}
+<div class="finding">
+<h3>{{ f.title }}</h3>
+<div class="meta">Severity: {{ f.severity }} &nbsp;|&nbsp; Scanner: {{ f.scanner }}</div>
+<p>{{ f.description }}</p>
+{% if f.evidence %}
+<h4>Evidence</h4>
+<pre>{{ f.evidence }}</pre>
+{% endif %}
+</div>
+{% endfor %}
+
+
+<h2>Screenshots</h2>
+{% for s in scan.artifacts.screenshots %}
+<div><img src="{{ s }}"/></div>
+{% endfor %}
+
+
+<h2>Artifacts</h2>
+<ul>
+{% for k, v in scan.artifacts.items() %}
+<li>{{ k }}: {{ v }}</li>
+{% endfor %}
+</ul>
+
+
+</body>
+</html>
